@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum-Safe Cryptography & Encryption Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #030306; color: #e4e4e7; }
+        .heading-font { font-family: 'Space Grotesk', sans-serif; }
+        .quantum-pulse { animation: quantumGlow 2s infinite alternate; }
+        @keyframes quantumGlow {
+            0% { box-shadow: 0 0 4px rgba(139, 92, 246, 0.2); }
+            100% { box-shadow: 0 0 12px rgba(139, 92, 246, 0.5); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#030306] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-purple-950/20 via-slate-950 to-black">
+
+    <div class="max-w-7xl mx-auto px-4 py-6">
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 border-b border-zinc-800 pb-5">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-400 font-mono"><i class="fa-solid fa-key mr-1"></i> Quantum Cryptography Lab</span>
+                <h1 class="text-3xl font-bold text-white heading-font mt-1 tracking-tight">Quantum-Safe Cryptography <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">& Encryption Simulator</span></h1>
+                <p class="text-sm text-zinc-400 mt-1">Bit-level distribution modeling, polarization basis reconciliation, and automated eavesdropper interception analytics.</p>
+            </div>
+            <div class="flex items-center gap-3 bg-zinc-900/80 border border-zinc-800 rounded-full px-4 py-2 backdrop-blur-sm">
+                <div class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse" id="cryptoStatusDot"></div>
+                <span class="text-xs font-mono font-bold tracking-wider text-zinc-300" id="cryptoStatus">LINK: QUANTUM_SECURE</span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-1 flex flex-col gap-6">
+                <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-5 backdrop-blur-md">
+                    <h2 class="text-base font-semibold text-white heading-font mb-4 flex items-center gap-2"><i class="fa-solid fa-binary text-purple-400"></i> Bitstream Generation Matrix</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[11px] font-mono text-zinc-400 block mb-1.5 uppercase">Alice's Raw Binary Input (8 Bits)</label>
+                            <input type="text" id="bitstreamInput" value="10100110" maxlength="8" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500 font-mono tracking-widest text-center" oninput="validateAndProcessStream()">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="generateRandomBits()" class="bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium py-2 rounded-xl text-xs transition font-mono flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-shuffle text-purple-400"></i> Random Bits
+                            </button>
+                            <button onclick="toggleAllBases()" class="bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium py-2 rounded-xl text-xs transition font-mono flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-rotate text-cyan-400"></i> Shift Bases
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-5 backdrop-blur-md">
+                    <h2 class="text-base font-semibold text-white heading-font mb-2 flex items-center gap-2"><i class="fa-solid fa-user-secret text-red-400"></i> Channel Interception Loop</h2>
+                    <p class="text-xs text-zinc-400 mb-4">Introduce a simulated line spy (Eve) to measure photon polarization vectors midway through transmission.</p>
+                    
+                    <div class="flex items-center justify-between bg-zinc-950/60 border border-zinc-800 rounded-xl p-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-bolt-lightning text-zinc-500" id="eveIcon"></i>
+                            <span class="text-xs font-mono text-zinc-300">ENGAGE EAVESDROPPER (EVE)</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="eveToggle" class="sr-only peer" onchange="processQuantumKeyExchange()">
+                            <div class="w-9 h-5 bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-zinc-400 after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-red-600 peer-checked:after:bg-white"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-5 backdrop-blur-md">
+                    <h2 class="text-base font-semibold text-white heading-font mb-4 flex items-center gap-2"><i class="fa-solid fa-chart-simple text-cyan-400"></i> Signal Link Telemetry</h2>
+                    <div class="space-y-3 font-mono text-xs">
+                        <div class="flex justify-between border-b border-zinc-800/60 pb-2">
+                            <span class="text-zinc-400">Bit Error Rate (BER):</span>
+                            <span class="text-emerald-400 font-bold font-mono" id="berDisplay">0.0%</span>
+                        </div>
+                        <div class="flex justify-between border-b border-zinc-800/60 pb-2">
+                            <span class="text-zinc-400">Key Reconciliation Match:</span>
+                            <span class="text-cyan-400 font-bold font-mono" id="matchDisplay">100%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-zinc-400">Information Leakage:</span>
+                            <span class="text-white font-bold font-mono" id="leakageDisplay">0 bits</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 flex flex-col gap-6">
+                <div class="bg-zinc-900/20 border border-zinc-800/80 rounded-2xl p-6 backdrop-blur-md flex flex-col justify-between min-h-[390px]">
+                    <h2 class="text-base font-semibold text-white heading-font mb-6 flex items-center gap-2"><i class="fa-solid fa-network-wired text-purple-400"></i> Quantum State Polarization Matrix</h2>
+                    
+                    <div class="space-y-4 my-auto overflow-x-auto pb-2">
+                        <div class="flex items-center gap-3 min-w-[500px]">
+                            <div class="w-24 text-[10px] font-mono text-zinc-500 font-bold uppercase tracking-wider">Alice Bits/Bases:</div>
+                            <div class="flex gap-2 flex-1" id="aliceMatrixContainer">
+                                </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 min-w-[500px] hidden" id="eveMatrixRow">
+                            <div class="w-24 text-[10px] font-mono text-red-400 font-bold uppercase tracking-wider">Eve Intercept:</div>
+                            <div class="flex gap-2 flex-1" id="eveMatrixContainer">
+                                </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 min-w-[500px]">
+                            <div class="w-24 text-[10px] font-mono text-zinc-500 font-bold uppercase tracking-wider">Bob Bases/Bits:</div>
+                            <div class="flex gap-2 flex-1" id="bobMatrixContainer">
+                                </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 border-t border-zinc-800/80 pt-4 font-mono text-xs">
+                        <span class="text-zinc-500 uppercase block mb-2 font-bold tracking-wider">Resulting Reconciled Sifted Cipher Key:</span>
+                        <div class="bg-zinc-950/80 border border-zinc-800/60 rounded-xl p-3 min-h-[44px] flex items-center gap-2 flex-wrap text-cyan-400 font-bold tracking-widest text-sm" id="siftedKeyDisplay">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-4 font-mono text-xs">
+                    <span class="text-zinc-500 uppercase block mb-1.5 font-bold tracking-wider">Cryptographic Engine Quantum Serial Log:</span>
+                    <div id="quantumConsoleLog" class="h-20 overflow-y-auto space-y-1 text-zinc-400 scrollbar-none">
+                        <div>[LAB INIT] Cryptographic matrix state spaces loaded. Photon pipelines clear. Ready for key distributions.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Global Cryptographic Vector State Arrays
+        let aliceBits = [1, 0, 1, 0, 0, 1, 1, 0];
+        let aliceBases = ['+', 'x', '+', '+', 'x', '+', 'x', 'x'];
+        let bobBases = ['+', '+', 'x', '+', 'x', 'x', 'x', '+'];
+
+        function addLogRecord(text, alertType = "info") {
+            const consoleBox = document.getElementById('quantumConsoleLog');
+            const stamp = new Date().toLocaleTimeString();
+            let color = "text-zinc-400";
+            if (alertType === "success") color = "text-emerald-400 font-semibold";
+            if (alertType === "warning") color = "text-amber-400 font-semibold";
+            if (alertType === "alert") color = "text-red-400 font-bold animate-pulse";
+            
+            consoleBox.innerHTML += `<div class="${color}">[${stamp}] ➔ ${text}</div>`;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        function validateAndProcessStream() {
+            const inputField = document.getElementById('bitstreamInput');
+            let rawStr = inputField.value.replace(/[^01]/g, '');
+            inputField.value = rawStr;
+
+            if (rawStr.length < 8) return; // Wait for full bits allocation block
+
+            aliceBits = rawStr.split('').map(Number);
+            processQuantumKeyExchange();
+        }
+
+        function generateRandomBits() {
+            let outBits = [];
+            let basesA = [];
+            let basesB = [];
+            const symbols = ['+', 'x'];
+            
+            for (let i = 0; i < 8; i++) {
+                outBits.push(Math.floor(Math.random() * 2));
+                basesA.push(symbols[Math.floor(Math.random() * 2)]);
+                basesB.push(symbols[Math.floor(Math.random() * 2)]);
+            }
+
+            aliceBits = outBits;
+            aliceBases = basesA;
+            bobBases = basesB;
+
+            document.getElementById('bitstreamInput').value = aliceBits.join('');
+            addLogRecord("Generated complete balanced multi-bit randomization matrix array layers.", "success");
+            processQuantumKeyExchange();
+        }
+
+        function toggleAllBases() {
+            aliceBases = aliceBases.map(b => b === '+' ? 'x' : '+');
+            addLogRecord("Rotated base orientation layers across structural pipeline nodes.", "info");
+            processQuantumKeyExchange();
+        }
+
+        function processQuantumKeyExchange() {
+            const eveEngaged = document.getElementById('eveToggle').checked;
+            const aliceContainer = document.getElementById('aliceMatrixContainer');
+            const bobContainer = document.getElementById('bobMatrixContainer');
+            const eveContainer = document.getElementById('eveMatrixContainer');
+            const eveRow = document.getElementById('eveMatrixRow');
+            const siftedDisplay = document.getElementById('siftedKeyDisplay');
+
+            aliceContainer.innerHTML = "";
+            bobContainer.innerHTML = "";
+            eveContainer.innerHTML = "";
+
+            let bobReceivedBits = [];
+            let eveMeasuredBits = [];
+            let eveBases = [];
+            const baseSymbols = ['+', 'x'];
+
+            if (eveEngaged) {
+                eveRow.classList.remove('hidden');
+                document.getElementById('eveIcon').className = "fa-solid fa-bolt-lightning text-red-500 animate-pulse";
+                document.getElementById('cryptoStatus').innerText = "LINK: INTERCEPT DETECTED";
+                document.getElementById('cryptoStatus').className = "text-xs font-mono font-bold tracking-wider text-red-400";
+                document.getElementById('cryptoStatusDot').className = "w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse";
+            } else {
+                eveRow.classList.add('hidden');
+                document.getElementById('eveIcon').className = "fa-solid fa-bolt-lightning text-zinc-500";
+                document.getElementById('cryptoStatus').innerText = "LINK: QUANTUM_SECURE";
+                document.getElementById('cryptoStatus').className = "text-xs font-mono font-bold tracking-wider text-zinc-300";
+                document.getElementById('cryptoStatusDot').className = "w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse";
+            }
+
+            // Calculation Sequence Step Pass loops
+            for (let i = 0; i < 8; i++) {
+                // Determine Quantum State Photon configuration symbols based on structural vectors match
+                let photonSymbol = "";
+                if (aliceBases[i] === '+') {
+                    photonSymbol = aliceBits[i] === 1 ? "↑" : "→";
+                } else {
+                    photonSymbol = aliceBits[i] === 1 ? "↗" : "↘";
+                }
+
+                aliceContainer.innerHTML += `
+                    <div class="bg-zinc-950 border border-purple-500/40 p-2 rounded-xl text-center flex-1 font-mono quantum-pulse">
+                        <div class="text-white font-bold text-sm">${aliceBits[i]}</div>
+                        <div class="text-xs text-purple-400 mt-0.5">[ ${aliceBases[i]} ]</div>
+                        <div class="text-[10px] text-zinc-500 mt-0.5">${photonSymbol}</div>
+                    </div>
+                `;
+
+                let currentTransitBit = aliceBits[i];
+
+                // If Eve is toggled, intercept calculations with random metrics
+                if (eveEngaged) {
+                    const eveBasis = baseSymbols[Math.floor(Math.random() * 2)];
+                    eveBases.push(eveBasis);
+                    
+                    if (eveBasis !== aliceBases[i]) {
+                        currentTransitBit = Math.floor(Math.random() * 2); // Collapse wave state randomly on discrepancy mismatch
+                    }
+                    eveMeasuredBits.push(currentTransitBit);
+
+                    let evePhoton = eveBasis === '+' ? (currentTransitBit === 1 ? "↑" : "→") : (currentTransitBit === 1 ? "↗" : "↘");
+                    
+                    eveContainer.innerHTML += `
+                        <div class="bg-zinc-950 border border-red-500/30 p-2 rounded-xl text-center flex-1 font-mono">
+                            <div class="text-red-400 font-bold text-sm">${currentTransitBit}</div>
+                            <div class="text-[10px] text-zinc-500 mt-0.5">[ ${eveBasis} ]</div>
+                        </div>
+                    `;
+                }
+
+                // Bob Decoding State Processing Loops
+                let bobBit = currentTransitBit;
+                if (bobBases[i] !== aliceBases[i] && !eveEngaged) {
+                    bobBit = Math.floor(Math.random() * 2); // Randomization if reading axis splits without direct trace link
+                } else if (bobBases[i] !== (eveEngaged ? eveBases[i] : aliceBases[i]) && eveEngaged) {
+                    bobBit = Math.floor(Math.random() * 2);
+                }
+                bobReceivedBits.push(bobBit);
+
+                const baseMatchColor = bobBases[i] === aliceBases[i] ? "border-cyan-500/40" : "border-zinc-800";
+
+                bobContainer.innerHTML += `
+                    <div class="bg-zinc-950 border ${baseMatchColor} p-2 rounded-xl text-center flex-1 font-mono">
+                        <div class="text-zinc-400 font-medium text-sm">${bobBit}</div>
+                        <div class="text-xs text-cyan-400 mt-0.5">[ ${bobBases[i]} ]</div>
+                    </div>
+                `;
+            }
+
+            // Key Reconciliation Sifting Filters
+            let sharedKeyBits = [];
+            let errorCount = 0;
+            let leakedBitsCount = 0;
+
+            for (let i = 0; i < 8; i++) {
+                if (aliceBases[i] === bobBases[i]) {
+                    sharedKeyBits.push(bobReceivedBits[i]);
+                    if (aliceBits[i] !== bobReceivedBits[i]) {
+                        errorCount++;
+                    }
+                    if (eveEngaged && aliceBits[i] === eveMeasuredBits[i]) {
+                        leakedBitsCount++;
+                    }
+                }
+            }
+
+            // Sync metrics onto screen layout
+            const berValue = sharedKeyBits.length > 0 ? ((errorCount / sharedKeyBits.length) * 100).toFixed(1) : "0.0";
+            const matchValue = sharedKeyBits.length > 0 ? (((sharedKeyBits.length - errorCount) / sharedKeyBits.length) * 100).toFixed(0) : "100";
+
+            document.getElementById('berDisplay').innerText = `${berValue}%`;
+            document.getElementById('matchDisplay').innerText = `${matchValue}%`;
+            document.getElementById('leakageDisplay').innerText = eveEngaged ? `${leakedBitsCount} bits total` : "0 bits (Secure)";
+
+            document.getElementById('berDisplay').className = errorCount > 0 ? "text-red-400 font-bold" : "text-emerald-400 font-bold";
+            document.getElementById('matchDisplay').className = matchValue < 100 ? "text-amber-400 font-bold" : "text-cyan-400 font-bold";
+
+            // Draw final keys displays
+            if (sharedKeyBits.length === 0) {
+                siftedDisplay.innerHTML = `<span class="text-zinc-600 font-normal italic">No bases matched. Shift axis values to generate shared key.</span>`;
+            } else {
+                siftedDisplay.innerHTML = sharedKeyBits.map(b => `<span class="bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded text-cyan-400 animate-fade-in">${b}</span>`).join('');
+            }
+
+            // Append detailed status descriptions onto real-time hardware logging tracks
+            if (eveEngaged) {
+                addLogRecord(`CRITICAL EVENT: Quantum channel measurement distortion verified. BER jumped to ${berValue}% due to wave collision.`, "alert");
+            } else {
+                addLogRecord(`SUCCESS: Photon key exchange cycle passed. Sifted key length is ${sharedKeyBits.length} bits matching safely.`, "success");
+            }
+        }
+
+        // Run starting execution pass
+        processQuantumKeyExchange();
+    </script>
+</body>
+</html>
